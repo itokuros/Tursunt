@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="fe61385126e94db990fc899883c1dce9" Name="Diagram1" ZoomLevel="86">
+        <EntityTypeShape EntityType="TursuntModel.employees" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="TursuntModel.equipment" Width="1.5" PointX="7.5" PointY="8.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="TursuntModel.fields" Width="1.5" PointX="0.75" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="TursuntModel.production_data" Width="1.5" PointX="10.5" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="TursuntModel.production_sites" Width="1.5" PointX="3" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="TursuntModel.reports" Width="1.5" PointX="5.25" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="TursuntModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="0.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="TursuntModel.wells" Width="1.5" PointX="5.25" PointY="8" IsExpanded="true" />
+        <AssociationConnector Association="TursuntModel.FK__productio__recor__6383C8BA" ManuallyRouted="false" />
+        <AssociationConnector Association="TursuntModel.FK__reports__created__6754599E" ManuallyRouted="false" />
+        <AssociationConnector Association="TursuntModel.FK__equipment__well___5DCAEF64" ManuallyRouted="false" />
+        <AssociationConnector Association="TursuntModel.FK__productio__field__571DF1D5" ManuallyRouted="false" />
+        <AssociationConnector Association="TursuntModel.FK__productio__well___628FA481" ManuallyRouted="false" />
+        <AssociationConnector Association="TursuntModel.FK__reports__site_id__66603565" ManuallyRouted="false" />
+        <AssociationConnector Association="TursuntModel.FK__wells__site_id__5AEE82B9" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="Хранилище TursuntModelContainer" CdmEntityContainer="TursuntEntities">
+    <EntitySetMapping Name="employees">
+      <EntityTypeMapping TypeName="TursuntModel.employees">
+        <MappingFragment StoreEntitySet="employees">
+          <ScalarProperty Name="employee_id" ColumnName="employee_id" />
+          <ScalarProperty Name="full_name" ColumnName="full_name" />
+          <ScalarProperty Name="position" ColumnName="position" />
+          <ScalarProperty Name="department" ColumnName="department" />
+          <ScalarProperty Name="hire_date" ColumnName="hire_date" />
+          <ScalarProperty Name="phone" ColumnName="phone" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="equipment">
+      <EntityTypeMapping TypeName="TursuntModel.equipment">
+        <MappingFragment StoreEntitySet="equipment">
+          <ScalarProperty Name="equipment_id" ColumnName="equipment_id" />
+          <ScalarProperty Name="well_id" ColumnName="well_id" />
+          <ScalarProperty Name="equipment_name" ColumnName="equipment_name" />
+          <ScalarProperty Name="equipment_type" ColumnName="equipment_type" />
+          <ScalarProperty Name="installation_date" ColumnName="installation_date" />
+          <ScalarProperty Name="status" ColumnName="status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="fields">
+      <EntityTypeMapping TypeName="TursuntModel.fields">
+        <MappingFragment StoreEntitySet="fields">
+          <ScalarProperty Name="field_id" ColumnName="field_id" />
+          <ScalarProperty Name="field_name" ColumnName="field_name" />
+          <ScalarProperty Name="location" ColumnName="location" />
+          <ScalarProperty Name="discovery_year" ColumnName="discovery_year" />
+          <ScalarProperty Name="status" ColumnName="status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="production_data">
+      <EntityTypeMapping TypeName="TursuntModel.production_data">
+        <MappingFragment StoreEntitySet="production_data">
+          <ScalarProperty Name="production_id" ColumnName="production_id" />
+          <ScalarProperty Name="well_id" ColumnName="well_id" />
+          <ScalarProperty Name="record_date" ColumnName="record_date" />
+          <ScalarProperty Name="oil_volume" ColumnName="oil_volume" />
+          <ScalarProperty Name="gas_volume" ColumnName="gas_volume" />
+          <ScalarProperty Name="water_volume" ColumnName="water_volume" />
+          <ScalarProperty Name="recorded_by" ColumnName="recorded_by" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="production_sites">
+      <EntityTypeMapping TypeName="TursuntModel.production_sites">
+        <MappingFragment StoreEntitySet="production_sites">
+          <ScalarProperty Name="site_id" ColumnName="site_id" />
+          <ScalarProperty Name="field_id" ColumnName="field_id" />
+          <ScalarProperty Name="site_name" ColumnName="site_name" />
+          <ScalarProperty Name="start_date" ColumnName="start_date" />
+          <ScalarProperty Name="status" ColumnName="status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="reports">
+      <EntityTypeMapping TypeName="TursuntModel.reports">
+        <MappingFragment StoreEntitySet="reports">
+          <ScalarProperty Name="report_id" ColumnName="report_id" />
+          <ScalarProperty Name="report_date" ColumnName="report_date" />
+          <ScalarProperty Name="site_id" ColumnName="site_id" />
+          <ScalarProperty Name="total_oil" ColumnName="total_oil" />
+          <ScalarProperty Name="total_gas" ColumnName="total_gas" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="sysdiagrams">
+      <EntityTypeMapping TypeName="TursuntModel.sysdiagrams">
+        <MappingFragment StoreEntitySet="sysdiagrams">
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+          <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+          <ScalarProperty Name="version" ColumnName="version" />
+          <ScalarProperty Name="definition" ColumnName="definition" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="wells">
+      <EntityTypeMapping TypeName="TursuntModel.wells">
+        <MappingFragment StoreEntitySet="wells">
+          <ScalarProperty Name="well_id" ColumnName="well_id" />
+          <ScalarProperty Name="site_id" ColumnName="site_id" />
+          <ScalarProperty Name="well_number" ColumnName="well_number" />
+          <ScalarProperty Name="drilling_date" ColumnName="drilling_date" />
+          <ScalarProperty Name="depth" ColumnName="depth" />
+          <ScalarProperty Name="status" ColumnName="status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

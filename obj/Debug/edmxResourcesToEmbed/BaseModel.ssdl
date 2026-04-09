@@ -1,0 +1,211 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Хранилище TursuntModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="employees">
+    <Key>
+      <PropertyRef Name="employee_id" />
+    </Key>
+    <Property Name="employee_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="full_name" Type="varchar" MaxLength="120" />
+    <Property Name="position" Type="varchar" MaxLength="100" />
+    <Property Name="department" Type="varchar" MaxLength="100" />
+    <Property Name="hire_date" Type="date" />
+    <Property Name="phone" Type="varchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="equipment">
+    <Key>
+      <PropertyRef Name="equipment_id" />
+    </Key>
+    <Property Name="equipment_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="well_id" Type="int" />
+    <Property Name="equipment_name" Type="varchar" MaxLength="100" />
+    <Property Name="equipment_type" Type="varchar" MaxLength="100" />
+    <Property Name="installation_date" Type="date" />
+    <Property Name="status" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="fields">
+    <Key>
+      <PropertyRef Name="field_id" />
+    </Key>
+    <Property Name="field_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="field_name" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="location" Type="varchar" MaxLength="150" />
+    <Property Name="discovery_year" Type="int" />
+    <Property Name="status" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="production_data">
+    <Key>
+      <PropertyRef Name="production_id" />
+    </Key>
+    <Property Name="production_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="well_id" Type="int" />
+    <Property Name="record_date" Type="date" />
+    <Property Name="oil_volume" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="gas_volume" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="water_volume" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="recorded_by" Type="int" />
+  </EntityType>
+  <EntityType Name="production_sites">
+    <Key>
+      <PropertyRef Name="site_id" />
+    </Key>
+    <Property Name="site_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="field_id" Type="int" />
+    <Property Name="site_name" Type="varchar" MaxLength="100" />
+    <Property Name="start_date" Type="date" />
+    <Property Name="status" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="reports">
+    <Key>
+      <PropertyRef Name="report_id" />
+    </Key>
+    <Property Name="report_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="report_date" Type="date" />
+    <Property Name="site_id" Type="int" />
+    <Property Name="total_oil" Type="decimal" Precision="12" Scale="2" />
+    <Property Name="total_gas" Type="decimal" Precision="12" Scale="2" />
+    <Property Name="created_by" Type="int" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="principal_id" Type="int" Nullable="false" />
+    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="version" Type="int" />
+    <Property Name="definition" Type="varbinary(max)" />
+  </EntityType>
+  <EntityType Name="wells">
+    <Key>
+      <PropertyRef Name="well_id" />
+    </Key>
+    <Property Name="well_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="site_id" Type="int" />
+    <Property Name="well_number" Type="varchar" MaxLength="50" />
+    <Property Name="drilling_date" Type="date" />
+    <Property Name="depth" Type="int" />
+    <Property Name="status" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <Association Name="FK__equipment__well___5DCAEF64">
+    <End Role="wells" Type="Self.wells" Multiplicity="0..1" />
+    <End Role="equipment" Type="Self.equipment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="wells">
+        <PropertyRef Name="well_id" />
+      </Principal>
+      <Dependent Role="equipment">
+        <PropertyRef Name="well_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__productio__field__571DF1D5">
+    <End Role="fields" Type="Self.fields" Multiplicity="0..1" />
+    <End Role="production_sites" Type="Self.production_sites" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="fields">
+        <PropertyRef Name="field_id" />
+      </Principal>
+      <Dependent Role="production_sites">
+        <PropertyRef Name="field_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__productio__recor__6383C8BA">
+    <End Role="employees" Type="Self.employees" Multiplicity="0..1" />
+    <End Role="production_data" Type="Self.production_data" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="employees">
+        <PropertyRef Name="employee_id" />
+      </Principal>
+      <Dependent Role="production_data">
+        <PropertyRef Name="recorded_by" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__productio__well___628FA481">
+    <End Role="wells" Type="Self.wells" Multiplicity="0..1" />
+    <End Role="production_data" Type="Self.production_data" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="wells">
+        <PropertyRef Name="well_id" />
+      </Principal>
+      <Dependent Role="production_data">
+        <PropertyRef Name="well_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__reports__created__6754599E">
+    <End Role="employees" Type="Self.employees" Multiplicity="0..1" />
+    <End Role="reports" Type="Self.reports" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="employees">
+        <PropertyRef Name="employee_id" />
+      </Principal>
+      <Dependent Role="reports">
+        <PropertyRef Name="created_by" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__reports__site_id__66603565">
+    <End Role="production_sites" Type="Self.production_sites" Multiplicity="0..1" />
+    <End Role="reports" Type="Self.reports" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="production_sites">
+        <PropertyRef Name="site_id" />
+      </Principal>
+      <Dependent Role="reports">
+        <PropertyRef Name="site_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__wells__site_id__5AEE82B9">
+    <End Role="production_sites" Type="Self.production_sites" Multiplicity="0..1" />
+    <End Role="wells" Type="Self.wells" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="production_sites">
+        <PropertyRef Name="site_id" />
+      </Principal>
+      <Dependent Role="wells">
+        <PropertyRef Name="site_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Хранилище TursuntModelContainer">
+    <EntitySet Name="employees" EntityType="Self.employees" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="equipment" EntityType="Self.equipment" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="fields" EntityType="Self.fields" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="production_data" EntityType="Self.production_data" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="production_sites" EntityType="Self.production_sites" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="reports" EntityType="Self.reports" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="wells" EntityType="Self.wells" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__equipment__well___5DCAEF64" Association="Self.FK__equipment__well___5DCAEF64">
+      <End Role="wells" EntitySet="wells" />
+      <End Role="equipment" EntitySet="equipment" />
+    </AssociationSet>
+    <AssociationSet Name="FK__productio__field__571DF1D5" Association="Self.FK__productio__field__571DF1D5">
+      <End Role="fields" EntitySet="fields" />
+      <End Role="production_sites" EntitySet="production_sites" />
+    </AssociationSet>
+    <AssociationSet Name="FK__productio__recor__6383C8BA" Association="Self.FK__productio__recor__6383C8BA">
+      <End Role="employees" EntitySet="employees" />
+      <End Role="production_data" EntitySet="production_data" />
+    </AssociationSet>
+    <AssociationSet Name="FK__productio__well___628FA481" Association="Self.FK__productio__well___628FA481">
+      <End Role="wells" EntitySet="wells" />
+      <End Role="production_data" EntitySet="production_data" />
+    </AssociationSet>
+    <AssociationSet Name="FK__reports__created__6754599E" Association="Self.FK__reports__created__6754599E">
+      <End Role="employees" EntitySet="employees" />
+      <End Role="reports" EntitySet="reports" />
+    </AssociationSet>
+    <AssociationSet Name="FK__reports__site_id__66603565" Association="Self.FK__reports__site_id__66603565">
+      <End Role="production_sites" EntitySet="production_sites" />
+      <End Role="reports" EntitySet="reports" />
+    </AssociationSet>
+    <AssociationSet Name="FK__wells__site_id__5AEE82B9" Association="Self.FK__wells__site_id__5AEE82B9">
+      <End Role="production_sites" EntitySet="production_sites" />
+      <End Role="wells" EntitySet="wells" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
